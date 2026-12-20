@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="projeto01/css/style.css">
-</head>
-<body>
+    <title>Projeto Calculadora</title>
+    <link rel="icon" href="/icones/calculator.png" type="image/png">
+    <link rel="stylesheet" href="../css/style.css"
+        <body>
     <div class="container">
         <h1>Projeto Calculadora</h1>
 
@@ -24,39 +25,47 @@
             </select>
             <button type="submit">Calcular</button>
         </form>
+        <a href="https://www.flaticon.com/free-icons/calculator" title="calculator icons">Calculator icons created by Pixel perfect - Flaticon</a>
         <?php
-        if($_POST){
+        // traz os valores digitados pelo usuario e a operação escolhida
+        if ($_POST) {
             $valor1 = $_POST['vlr1'];
             $valor2 = $_POST['vlr2'];
             $operacao = $_POST['operacao'];
 
             echo "<h2>Resultado : </h2>";
 
-            switch($operacao){
+            // opções se for : 
+            // 1- soma 
+            switch ($operacao) {
                 case 'soma':
                     echo "<p>$valor1 + $valor2 = " . ($valor1 + $valor2) . "</p>";
                     break;
-                case 'subtracao' :
+                // 2- subtracao
+                case 'subtracao':
                     echo "<p>$valor1 - $valor2 = " . ($valor1 - $valor2) . "</p>";
                     break;
-                case 'multiplicacao' :
+                // 3- multiplicação
+                case 'multiplicacao':
                     echo "<p>$valor1 * $valor2 = " . ($valor1 * $valor2) . "</p>";
                     break;
+                // 4- divisão
                 case 'divisao':
-                    if($valor2 != 0){
-                        echo "<p>$valor1 / $valor2 = " . ($valor1/ $valor2). "</p>";
-                    }else{
+                    if ($valor2 != 0) {
+                        echo "<p>$valor1 / $valor2 = " . ($valor1 / $valor2) . "</p>";
+                    } else {
                         echo "<p>Erro : Divisão por zero não é permitida. </p>";
                     }
-                    break;  
+                    break;
             }
+        } else {
+            echo "<h2>Resultado:</h2>";
+            // traz o resultado
+            echo "<p>Aguardando cálculo.. </php>";
+        }
+        ?>
 
-        }else{
-                echo "<h2>Resultado:</h2>";
-                echo "<p>Aguardando cálculo.. </php>";
-            }
-            ?>
+    </div>
+    </body>
 
-</div>
-</body>
 </html>
